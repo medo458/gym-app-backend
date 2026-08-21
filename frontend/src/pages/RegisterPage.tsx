@@ -1,0 +1,5 @@
+import { FormEvent,useState } from "react";
+import { Link,useNavigate } from "react-router-dom";
+import { api } from "../lib/api";
+import Message from "../components/Message";
+export default function RegisterPage(){const nav=useNavigate();const [fullName,setFullName]=useState("");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [msg,setMsg]=useState("");async function submit(e:FormEvent){e.preventDefault();try{await api("/api/auth/register",{method:"POST",body:JSON.stringify({fullName,email,password})});nav("/login");}catch(err:any){setMsg(err.message)}}return <div className="auth"><form className="card" onSubmit={submit}><h1>Register Member</h1><label>Full name<input value={fullName} onChange={e=>setFullName(e.target.value)} required/></label><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><Message text={msg} type="error"/><button>Register</button><p>Already registered? <Link to="/login">Login</Link></p></form></div>}

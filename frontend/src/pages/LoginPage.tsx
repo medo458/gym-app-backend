@@ -1,0 +1,6 @@
+import { FormEvent,useState } from "react";
+import { Link,useNavigate } from "react-router-dom";
+import { api } from "../lib/api";
+import { decodeToken,setToken } from "../lib/auth";
+import Message from "../components/Message";
+export default function LoginPage(){const nav=useNavigate();const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [msg,setMsg]=useState("");async function submit(e:FormEvent){e.preventDefault();try{const data=await api<any>("/api/auth/login",{method:"POST",body:JSON.stringify({email,password})});const token=data.token??data.accessToken??data.jwt;if(!token)throw new Error("Login response did not contain a JWT token");setToken(token);const p=decodeToken(token);nav(p?.role==="trainer"?"/trainer":"/member");}catch(err:any){setMsg(err.message)}}return <div className="auth"><form className="card" onSubmit={submit}><h1>Login</h1><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><Message text={msg} type="error"/><button>Login</button><p>No account? <Link to="/register">Register</Link></p></form></div>}

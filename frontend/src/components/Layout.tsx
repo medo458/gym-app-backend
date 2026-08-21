@@ -1,0 +1,4 @@
+import type { ReactNode } from "react";
+import { NavLink,useNavigate } from "react-router-dom";
+import { clearToken,getCurrentUser } from "../lib/auth";
+export default function Layout({children}:{children:ReactNode}){const navigate=useNavigate();const user=getCurrentUser();const logout=()=>{clearToken();navigate("/login")};return <><header className="topbar"><div><strong>Gym Booking</strong><span className="badge">{user?.role}</span></div><nav>{user?.role==="member"&&<><NavLink to="/member">Sessions</NavLink><NavLink to="/member/dashboard">Dashboard</NavLink><NavLink to="/member/bookings">Bookings</NavLink></>}{user?.role==="trainer"&&<><NavLink to="/trainer">Trainer</NavLink><NavLink to="/trainer/dashboard">Dashboard</NavLink></>}<button className="link" onClick={logout}>Logout</button></nav></header><main className="container">{children}</main></>}

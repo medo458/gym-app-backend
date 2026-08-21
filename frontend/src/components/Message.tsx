@@ -1,0 +1,1 @@
+export default function Message({text,type="info"}:{text:string;type?:"info"|"success"|"error"}){return text?<div className={`message ${type}`}>{text}</div>:null;}

@@ -1,0 +1,5 @@
+import { useEffect,useState } from "react";
+import Layout from "../components/Layout";
+import Message from "../components/Message";
+import { api } from "../lib/api";
+export default function MemberBookingsPage(){const [items,setItems]=useState<any[]>([]);const [msg,setMsg]=useState("");async function load(){try{const d=await api<any>("/api/bookings/me");setItems(d.bookings??d.data??(Array.isArray(d)?d:[]));}catch(e:any){setMsg(e.message)}}useEffect(()=>{load()},[]);async function cancel(id:string){try{await api(`/api/bookings/${id}/cancel`,{method:"PATCH"});setMsg("Booking cancelled");load();}catch(e:any){setMsg(e.message)}}return <Layout><h1>My Bookings</h1><Message text={msg}/><div className="grid">{items.map(b=><div className="card" key={b._id}><h3>{b.session?.title??"Session"}</h3><p>Status: {b.status}</p><p><code>{b._id}</code></p>{b.status==="booked"&&<button className="danger" onClick={()=>cancel(b._id)}>Cancel</button>}</div>)}</div></Layout>}
