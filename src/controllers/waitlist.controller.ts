@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import Session from "../models/session.model";
 import Waitlist from "../models/waitlist.model";
 import { AuthRequest } from "../types/auth-request";
+import Booking from "../models/booking.model";
 
 export const joinWaitlist = async (req: Request, res: Response) => {
     try {
@@ -23,6 +24,16 @@ export const joinWaitlist = async (req: Request, res: Response) => {
         const alreadyWaiting = await Waitlist.findOne({ session: sessionId, member: authReq.user.id });
         if (alreadyWaiting) {
             return res.status(409).json({ message: "You are already on the waitlist for this session" });
+        }
+
+        const alreadyBooked = await Booking.findOne({
+            member: authReq.user.id,
+            session: sessionId,
+            status: "booked",
+        });
+        if(alreadyBooked)
+        {
+            return res.status(409).json({message : "You already booked to this session"})
         }
 
         const lastEntry = await Waitlist.findOne({ session: sessionId }).sort({ position: -1 });
