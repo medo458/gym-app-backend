@@ -9,6 +9,7 @@ const sessionSchema = new mongoose.Schema({
         validator: Number.isInteger,
         message: "{VALUE} is not an integer value"
     }},
+    bookedCount: { type: Number, default: 0, min: 0 },
     isActive: { type: Boolean, default: true },
     deletedAt: { type: Date, default: null },
 }, {

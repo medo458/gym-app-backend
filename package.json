@@ -11,6 +11,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui": "^5.32.0",
     "bcrypt": "^6.0.0",
     "check-password-strength": "^3.0.0",
     "cors": "^2.8.6",
@@ -19,6 +21,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.9.3",
     "swagger-jsdoc": "^6.3.0",
+    "swagger-ui": "^5.32.14",
     "swagger-ui-express": "^5.0.1",
     "tsx": "^4.23.12"
   },

@@ -23,18 +23,3 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
         return res.status(401).json({ message: "Invalid or expired token" });
     }
 };
-
-export const authorize = (...allowedRoles: string[]) => {
-    return (req: Request, res: Response, next: NextFunction) => {
-        const authReq = req as AuthRequest;
-        if (!authReq.user) {
-            return res.status(401).json({ message: "Not authenticated" });
-        }
-
-        if (!allowedRoles.includes(authReq.user.role)) {
-            return res.status(403).json({ message: "Forbidden: insufficient permissions" });
-        }
-
-        next();
-    };
-};
